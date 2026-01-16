@@ -1,0 +1,23 @@
+RewriteEngine On
+RewriteBase /equipment_repair_notification_system/
+
+# 1. ซ่อนโฟลเดอร์ views/
+# ส่ง request จากหน้าแรกไปยัง views/index.php (internal rewrite)
+RewriteRule ^$ views/index.php [L]
+
+# 2. จัดการ URL แบบไม่มีนามสกุลไฟล์ ให้ชี้ไปที่ views/
+# ถ้า request ไม่ใช่โฟลเดอร์ และไม่ใช่ไฟล์ที่มีอยู่จริง
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+# และถ้าไฟล์ .php ในโฟลเดอร์ views/ มีอยู่จริง
+RewriteCond %{DOCUMENT_ROOT}/equipment_repair_notification_system/views/$1.php -f
+# ให้ Rewrite ไปที่ views/ชื่อไฟล์.php
+RewriteRule ^(.+)$ views/$1.php [L]
+
+# 3. การจัดการ Controllers (สำหรับการเรียกใช้ผ่าน AJAX หรือ Forms)
+# สามารถเรียกใช้ไฟล์ในโฟลเดอร์ controllers ได้โดยตรงตามปกติ
+# ไม่จำเป็นต้อง Rewrite เพิ่มเติมสำหรับการเข้าถึง controllers
+
+# 4. เพิ่มเติม: Redirect ไฟล์ .php ไปยัง URL แบบ Clean (เพื่อ SEO)
+# (ข้ามส่วนนี้ไปก่อนเพื่อป้องกันการเกิด Redirect Loop ระหว่างทดสอบ)
+ 
